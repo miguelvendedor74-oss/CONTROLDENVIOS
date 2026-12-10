@@ -91,7 +91,42 @@
         
         <!-- MENSAJE -->
         <div id="mensaje"></div>
+<!-- VINCULACIÓN DE HOJAS DE SALIDA -->
 
+<div id="panelVinculacion" style="display:none;">
+
+    <h2>📋 Vincular hoja de salida</h2>
+
+    <div class="guia-vincular">
+        <span>Guía escaneada:</span>
+        <strong id="guiaParaVincular"></strong>
+    </div>
+
+    <label>Número de folio</label>
+
+    <div class="campo-folio">
+        <span id="prefijoFolio">MIG-</span>
+        <input
+            type="number"
+            id="numeroFolio"
+            placeholder="Ej. 25"
+            min="1"
+        >
+    </div>
+
+    <button id="btnVincular" type="button">
+        Vincular folio
+    </button>
+
+    <div id="mensajeVinculacion"></div>
+
+    <h3>Folios vinculados</h3>
+
+    <div id="listaVinculados">
+        Todavía no hay folios vinculados.
+    </div>
+
+</div>
     </div>
 
 
