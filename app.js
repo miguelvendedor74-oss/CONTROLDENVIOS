@@ -783,7 +783,7 @@ async function consultarVinculaciones() {
         lista.textContent = "Error al consultar: " + error.message;
 
     }
-
+}
 async function desvincularFolio(fila) {
 
     if (!confirm("¿Deseas desvincular este folio?")) return;
