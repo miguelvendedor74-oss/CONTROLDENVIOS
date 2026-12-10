@@ -779,6 +779,11 @@ async function desvincularFolio(fila) {
     parametros.append("accion", "desvincular");
     parametros.append("fila", fila);
     parametros.append("motivo", "Corrección por el vendedor");
+    parametros.append(
+    "usuario",
+    document.getElementById("usuario").value
+);
+parametros.append("guia", guiaRegistradaActual);
 
     try {
 
