@@ -131,7 +131,8 @@ document.getElementById("usuario")
 
 actualizarPrefijo();
 }
-
+document.getElementById("btnListo")
+    .addEventListener("click", finalizarVinculacion);
 
 /************************************************
  * BOTÓN ESCÁNER
@@ -515,7 +516,12 @@ if (datos.ok) {
     sonidoBeep.play().catch(() => {});
 
     guiaRegistradaActual = texto;
+    foliosVinculadosSesion = [];
 
+document.getElementById("listaVinculados").textContent =
+    "Todavía no has vinculado folios.";
+
+document.getElementById("mensajeVinculacion").textContent = "";
     document.getElementById("panelVinculacion").style.display = "block";
 
     document.getElementById("guiaParaVincular").textContent = texto;
@@ -524,7 +530,7 @@ if (datos.ok) {
 
     actualizarPrefijo();
 
-    await consultarVinculaciones();
+
 
 } else {
 
@@ -694,10 +700,18 @@ async function vincularFolio() {
         mensaje.textContent = datos.mensaje;
         mensaje.style.color = datos.ok ? "#1B5E20" : "#B71C1C";
 
-        if (datos.ok) {
-            document.getElementById("numeroFolio").value = "";
-            await consultarVinculaciones();
-        }
+       if (datos.ok) {
+
+    document.getElementById("numeroFolio").value = "";
+
+    foliosVinculadosSesion.push({
+        folio: datos.folio,
+        fila: datos.fila
+    });
+
+    mostrarFoliosSesion();
+
+}
 
     } catch (error) {
 
@@ -795,7 +809,13 @@ parametros.append("guia", guiaRegistradaActual);
             datos.mensaje;
 
         if (datos.ok) {
-            await consultarVinculaciones();
+
+    foliosVinculadosSesion =
+        foliosVinculadosSesion.filter(item => item.fila !== fila);
+
+    mostrarFoliosSesion();
+
+}
         }
 
     } catch (error) {
@@ -804,5 +824,67 @@ parametros.append("guia", guiaRegistradaActual);
             error.message;
 
     }
+
+}
+/************************************************
+ * MOSTRAR SOLO FOLIOS DE LA SESION ACTUAL
+ ************************************************/
+
+function mostrarFoliosSesion() {
+
+    const lista = document.getElementById("listaVinculados");
+
+    lista.innerHTML = "";
+
+    if (foliosVinculadosSesion.length === 0) {
+        lista.textContent = "Todavía no has vinculado folios.";
+        return;
+    }
+
+    foliosVinculadosSesion.forEach(item => {
+
+        const contenedor = document.createElement("div");
+        contenedor.className = "folio-vinculado";
+
+        const nombre = document.createElement("strong");
+        nombre.textContent = item.folio;
+
+        const boton = document.createElement("button");
+        boton.className = "btn-desvincular";
+        boton.textContent = "Desvincular";
+
+        boton.addEventListener("click", () => {
+            desvincularFolio(item.fila);
+        });
+
+        contenedor.appendChild(nombre);
+        contenedor.appendChild(boton);
+
+        lista.appendChild(contenedor);
+
+    });
+
+}
+
+
+/************************************************
+ * FINALIZAR VINCULACION
+ ************************************************/
+
+function finalizarVinculacion() {
+
+    guiaRegistradaActual = "";
+
+    foliosVinculadosSesion = [];
+
+    document.getElementById("panelVinculacion").style.display = "none";
+
+    document.getElementById("guiaParaVincular").textContent = "";
+
+    document.getElementById("numeroFolio").value = "";
+
+    document.getElementById("mensajeVinculacion").textContent = "";
+
+    document.getElementById("listaVinculados").innerHTML = "";
 
 }
