@@ -21,6 +21,8 @@ let ultimaGuia = "";
 
 let guiaRegistradaActual = "";
 
+let foliosVinculadosSesion = [];
+
 let ultimaLectura = "";
 
 let lecturasConsecutivas = 0;
