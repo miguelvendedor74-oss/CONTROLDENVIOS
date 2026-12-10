@@ -157,3 +157,93 @@ button:disabled{
     object-fit: cover;
   }
 }
+/* MODULO DE VINCULACION */
+
+#panelVinculacion {
+    margin-top: 20px;
+    padding: 18px;
+    border: 2px solid #1565C0;
+    border-radius: 12px;
+    background: #fff;
+}
+
+#panelVinculacion h2 {
+    color: #1565C0;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+#panelVinculacion h3 {
+    margin-top: 22px;
+    margin-bottom: 12px;
+    color: #1565C0;
+}
+
+.guia-vincular {
+    background: #E3F2FD;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+.guia-vincular span {
+    display: block;
+    font-size: 13px;
+    color: #555;
+}
+
+.guia-vincular strong {
+    display: block;
+    font-size: 19px;
+    margin-top: 5px;
+}
+
+.campo-folio {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+#prefijoFolio {
+    background: #E3F2FD;
+    color: #1565C0;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#numeroFolio {
+    min-width: 0;
+    flex: 1;
+    padding: 12px;
+    font-size: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+#mensajeVinculacion {
+    margin-top: 12px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.folio-vinculado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 8px;
+    background: #E8F5E9;
+    border-radius: 8px;
+}
+
+.btn-desvincular {
+    width: auto;
+    padding: 8px 12px;
+    background: #C62828;
+    font-size: 13px;
+}
