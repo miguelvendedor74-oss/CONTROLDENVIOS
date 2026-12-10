@@ -19,6 +19,8 @@ let enviando = false;
 
 let ultimaGuia = "";
 
+let guiaRegistradaActual = "";
+
 let ultimaLectura = "";
 
 let lecturasConsecutivas = 0;
@@ -119,7 +121,13 @@ function iniciarApp() {
         "click",
         toggleScanner
     );
+document.getElementById("btnVincular")
+    .addEventListener("click", vincularFolio);
 
+document.getElementById("usuario")
+    .addEventListener("change", actualizarPrefijo);
+
+actualizarPrefijo();
 }
 
 
@@ -500,11 +508,27 @@ mostrarMensaje("Registrando guía: " + guiaVisual, "info");
 
 
 if (datos.ok) {
+
     sonidoBeep.currentTime = 0;
     sonidoBeep.play().catch(() => {});
+
+    guiaRegistradaActual = texto;
+
+    document.getElementById("panelVinculacion").style.display = "block";
+
+    document.getElementById("guiaParaVincular").textContent = texto;
+
+    document.getElementById("numeroFolio").value = "";
+
+    actualizarPrefijo();
+
+    await consultarVinculaciones();
+
 } else {
+
     sonidoDuplicada.currentTime = 0;
     sonidoDuplicada.play().catch(() => {});
+
 }
     } catch (error) {
 
@@ -593,3 +617,185 @@ function mostrarMensaje(
 
 }
 
+/************************************************
+ * MODULO DE VINCULACION
+ ************************************************/
+
+function obtenerPrefijoLocal() {
+
+    const usuario = document
+        .getElementById("usuario")
+        .value
+        .trim()
+        .toUpperCase();
+
+    return usuario.substring(0, 3);
+
+}
+
+function actualizarPrefijo() {
+
+    document.getElementById("prefijoFolio").textContent =
+        obtenerPrefijoLocal() + "-";
+
+}
+
+async function enviarAccionVinculacion(parametros) {
+
+    const respuesta = await fetch(CONFIG.API_URL, {
+        method: "POST",
+        body: parametros
+    });
+
+    if (!respuesta.ok) {
+        throw new Error("Error de comunicación con el servidor.");
+    }
+
+    return await respuesta.json();
+
+}
+
+async function vincularFolio() {
+
+    const numero = document
+        .getElementById("numeroFolio")
+        .value
+        .trim();
+
+    const mensaje = document.getElementById("mensajeVinculacion");
+
+    if (!guiaRegistradaActual) {
+        mensaje.textContent = "Primero debes registrar una guía.";
+        return;
+    }
+
+    if (!/^[1-9]\d*$/.test(numero)) {
+        mensaje.textContent = "Escribe un número de folio válido.";
+        return;
+    }
+
+    const parametros = new URLSearchParams();
+
+    parametros.append("accion", "vincular");
+    parametros.append("guia", guiaRegistradaActual);
+    parametros.append("usuario", document.getElementById("usuario").value);
+    parametros.append("numero", numero);
+
+    const boton = document.getElementById("btnVincular");
+
+    boton.disabled = true;
+
+    try {
+
+        const datos = await enviarAccionVinculacion(parametros);
+
+        mensaje.textContent = datos.mensaje;
+        mensaje.style.color = datos.ok ? "#1B5E20" : "#B71C1C";
+
+        if (datos.ok) {
+            document.getElementById("numeroFolio").value = "";
+            await consultarVinculaciones();
+        }
+
+    } catch (error) {
+
+        mensaje.textContent = error.message;
+        mensaje.style.color = "#B71C1C";
+
+    } finally {
+
+        boton.disabled = false;
+
+    }
+
+}
+
+async function consultarVinculaciones() {
+
+    const lista = document.getElementById("listaVinculados");
+
+    if (!guiaRegistradaActual) return;
+
+    const parametros = new URLSearchParams();
+
+    parametros.append("accion", "consultar");
+    parametros.append("guia", guiaRegistradaActual);
+    parametros.append("usuario", document.getElementById("usuario").value);
+
+    try {
+
+        const datos = await enviarAccionVinculacion(parametros);
+
+        if (!datos.ok) {
+            throw new Error(datos.mensaje);
+        }
+
+        lista.innerHTML = "";
+
+        if (datos.folios.length === 0) {
+
+            lista.textContent = "Todavía no hay folios vinculados.";
+            return;
+
+        }
+
+        datos.folios.forEach(item => {
+
+            const contenedor = document.createElement("div");
+            contenedor.className = "folio-vinculado";
+
+            const nombre = document.createElement("strong");
+            nombre.textContent = item.folio;
+
+            const boton = document.createElement("button");
+            boton.className = "btn-desvincular";
+            boton.textContent = "Desvincular";
+
+            boton.addEventListener("click", () => {
+                desvincularFolio(item.fila);
+            });
+
+            contenedor.appendChild(nombre);
+            contenedor.appendChild(boton);
+
+            lista.appendChild(contenedor);
+
+        });
+
+    } catch (error) {
+
+        lista.textContent = "Error al consultar: " + error.message;
+
+    }
+
+}
+
+async function desvincularFolio(fila) {
+
+    if (!confirm("¿Deseas desvincular este folio?")) return;
+
+    const parametros = new URLSearchParams();
+
+    parametros.append("accion", "desvincular");
+    parametros.append("fila", fila);
+    parametros.append("motivo", "Corrección por el vendedor");
+
+    try {
+
+        const datos = await enviarAccionVinculacion(parametros);
+
+        document.getElementById("mensajeVinculacion").textContent =
+            datos.mensaje;
+
+        if (datos.ok) {
+            await consultarVinculaciones();
+        }
+
+    } catch (error) {
+
+        document.getElementById("mensajeVinculacion").textContent =
+            error.message;
+
+    }
+
+}
