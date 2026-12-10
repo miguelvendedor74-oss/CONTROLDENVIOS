@@ -119,20 +119,20 @@ function iniciarApp() {
     }
 
 
-    boton.addEventListener(
-        "click",
-        toggleScanner
-    );
+    boton.addEventListener("click", toggleScanner);
+
 document.getElementById("btnVincular")
     .addEventListener("click", vincularFolio);
 
 document.getElementById("usuario")
     .addEventListener("change", actualizarPrefijo);
 
-actualizarPrefijo();
-}
 document.getElementById("btnListo")
     .addEventListener("click", finalizarVinculacion);
+
+actualizarPrefijo();
+
+}
 
 /************************************************
  * BOTÓN ESCÁNER
@@ -784,8 +784,6 @@ async function consultarVinculaciones() {
 
     }
 
-}
-
 async function desvincularFolio(fila) {
 
     if (!confirm("¿Deseas desvincular este folio?")) return;
@@ -795,11 +793,13 @@ async function desvincularFolio(fila) {
     parametros.append("accion", "desvincular");
     parametros.append("fila", fila);
     parametros.append("motivo", "Corrección por el vendedor");
+
     parametros.append(
-    "usuario",
-    document.getElementById("usuario").value
-);
-parametros.append("guia", guiaRegistradaActual);
+        "usuario",
+        document.getElementById("usuario").value
+    );
+
+    parametros.append("guia", guiaRegistradaActual);
 
     try {
 
@@ -810,12 +810,13 @@ parametros.append("guia", guiaRegistradaActual);
 
         if (datos.ok) {
 
-    foliosVinculadosSesion =
-        foliosVinculadosSesion.filter(item => item.fila !== fila);
+            foliosVinculadosSesion =
+                foliosVinculadosSesion.filter(
+                    item => item.fila !== fila
+                );
 
-    mostrarFoliosSesion();
+            mostrarFoliosSesion();
 
-}
         }
 
     } catch (error) {
