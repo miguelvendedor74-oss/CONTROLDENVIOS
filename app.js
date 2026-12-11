@@ -510,18 +510,21 @@ mostrarMensaje("Registrando guía: " + guiaVisual, "info");
         );
 
 
+
 if (datos.ok) {
 
+    // GUÍA NUEVA REGISTRADA
     sonidoBeep.currentTime = 0;
     sonidoBeep.play().catch(() => {});
 
     guiaRegistradaActual = texto;
     foliosVinculadosSesion = [];
 
-document.getElementById("listaVinculados").textContent =
-    "Todavía no has vinculado folios.";
+    document.getElementById("listaVinculados").textContent =
+        "Todavía no has vinculado folios.";
 
-document.getElementById("mensajeVinculacion").textContent = "";
+    document.getElementById("mensajeVinculacion").textContent = "";
+
     document.getElementById("panelVinculacion").style.display = "block";
 
     document.getElementById("guiaParaVincular").textContent = texto;
@@ -530,14 +533,40 @@ document.getElementById("mensajeVinculacion").textContent = "";
 
     actualizarPrefijo();
 
+} else if (datos.duplicada) {
 
+    // GUÍA DUPLICADA
+    sonidoDuplicada.currentTime = 0;
+    sonidoDuplicada.play().catch(() => {});
+
+    guiaRegistradaActual = texto;
+
+    // Recuperar los folios que ya están vinculados
+    foliosVinculadosSesion = Array.isArray(datos.folios)
+        ? datos.folios
+        : [];
+
+    document.getElementById("panelVinculacion").style.display = "block";
+
+    document.getElementById("guiaParaVincular").textContent = texto;
+
+    document.getElementById("numeroFolio").value = "";
+
+    document.getElementById("mensajeVinculacion").textContent =
+        "Guía duplicada. Puedes revisar o corregir sus folios.";
+
+    actualizarPrefijo();
+
+    mostrarFoliosSesion();
 
 } else {
 
+    // OTRO TIPO DE ERROR
     sonidoDuplicada.currentTime = 0;
     sonidoDuplicada.play().catch(() => {});
 
 }
+
     } catch (error) {
 
         console.error(
