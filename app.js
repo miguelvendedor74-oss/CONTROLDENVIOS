@@ -41,6 +41,7 @@ const LECTURAS_NECESARIAS = 3;
 /************************************************
  * CONFIGURACIÓN DE PAQUETERÍAS
  ************************************************/
+
 const CONFIG_SCANNER = {
     DHL: {
         formatos: [
@@ -68,7 +69,7 @@ const CONFIG_SCANNER = {
             width: 300,
             height: 150
         }
-            },
+    },
 
     UPS: {
         formatos: [
@@ -79,9 +80,8 @@ const CONFIG_SCANNER = {
             height: 140
         }
     }
-
-    }
 };
+
 /************************************************
  * INICIO DE LA APLICACIÓN
  ************************************************/
