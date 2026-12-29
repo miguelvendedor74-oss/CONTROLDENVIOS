@@ -68,6 +68,18 @@ const CONFIG_SCANNER = {
             width: 300,
             height: 150
         }
+            },
+
+    UPS: {
+        formatos: [
+            Html5QrcodeSupportedFormats.CODE_128
+        ],
+        qrbox: {
+            width: 320,
+            height: 140
+        }
+    }
+
     }
 };
 /************************************************
@@ -348,6 +360,19 @@ if (paqueteria === "DHL") {
     }
 
     texto = digitos;
+}
+
+else if (paqueteria === "UPS") {
+
+    // UPS: conservar el número de rastreo completo
+    texto = texto.replace(/\s/g, "").toUpperCase();
+
+    // Formato UPS: 1Z + 16 caracteres
+    if (!/^1Z[A-Z0-9]{16}$/.test(texto)) {
+        console.log("Código UPS ignorado:", texto);
+        return;
+    }
+
 }
 
    const guiaVisual = paqueteria === "ESTAFETA"
